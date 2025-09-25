@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalConnect - Revolutionizing Local Commerce</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/react-router-dom@6/dist/umd/react-router-dom.development.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom styles for enhanced UI */
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        
+        .nav-link {
+            position: relative;
+            padding-bottom: 5px;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #3b82f6;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .active-nav::after {
+            width: 100%;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #3b82f6;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 17px;
+            width: 2px;
+            height: calc(100% + 10px);
+            background: #e5e7eb;
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        .footer-links a {
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: #3b82f6;
+        }
+        
+        /* Animation classes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        .delay-100 {
+            animation-delay: 0.1s;
+        }
+        
+        .delay-200 {
+            animation-delay: 0.2s;
+        }
+        
+        .delay-300 {
+            animation-delay: 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { BrowserRouter, Routes, Route, Link, useLocation } = ReactRouterDOM;
+
+        // Enhanced Navbar Component
+        function Navbar() {
+            const location = useLocation();
+            
+            return (
+                <nav className="bg-white shadow-lg sticky top-0 z-50">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="flex justify-between h-16">
+                            <div className="flex items-center">
+                                <Link to="/" className="flex items-center space-x-2">
+                                    <div className="bg-blue-600 text-white p-2 rounded-lg">
+                                        <i className="fas fa-store text-xl"></i>
+                                    </div>
+                                    <span className="text-2xl font-bold text-gray-900">LocalConnect</span>
+                                </Link>
+                            </div>
+                            
+                            <div className="hidden md:flex items-center space-x-8">
+                                <Link 
+                                    to="/" 
+                                    className={`nav-link ${location.pathname === '/' ? 'active-nav text-blue-600' : 'text-gray-700'}`}
+                                >
+                                    Home
+                                </Link>
+                                <Link 
+                                    to="/features" 
+                                    className={`nav-link ${location.pathname === '/features' ? 'active-nav text-blue-600' : 'text-gray-700'}`}
+                                >
+                                    Features
+                                </Link>
+                                <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300">
+                                    Get Started
+                                </button>
+                            </div>
+                            
+                            <div className="md:hidden flex items-center">
+                                <button className="text-gray-700 hover:text-blue-600">
+                                    <i className="fas fa-bars text-xl"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            );
+        }
+
+        // Enhanced Home Component
+        function Home() {
+            return (
+                <div>
+                    {/* Hero Section */}
+                    <section className="hero-section text-white py-20 md:py-32">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                            <h1 className="text-4xl md:text-6xl font-bold mb-6 animate-fade-in-up">
+                                Revolutionizing Local Commerce
+                            </h1>
+                            <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto animate-fade-in-up delay-100">
+                                LocalConnect bridges the gap between local businesses and modern consumers, creating a thriving digital marketplace that preserves the personal touch of neighborhood shopping.
+                            </p>
+                            <div className="space-x-4 animate-fade-in-up delay-200">
+                                <Link 
+                                    to="/features" 
+                                    className="bg-blue-600 text-white px-8 py-3 rounded-lg shadow-lg hover:bg-blue-700 inline-block transition duration-300"
+                                >
+                                    Explore Features
+                                </Link>
+                                <button className="bg-white text-blue-600 px-8 py-3 rounded-lg shadow-lg hover:bg-gray-100 transition duration-300">
+                                    Download App
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    {/* Stats Section */}
+                    <section className="py-16 bg-gray-50">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                                <div className="text-center p-6 stat-card rounded-lg animate-fade-in-up">
+                                    <div className="text-4xl font-bold text-blue-600 mb-2">40%</div>
+                                    <div className="text-gray-700">Increase in orders for local shops</div>
+                                </div>
+                                <div className="text-center p-6 stat-card rounded-lg animate-fade-in-up delay-100">
+                                    <div className="text-4xl font-bold text-blue-600 mb-2">2 hrs</div>
+                                    <div className="text-gray-700">Saved per shopping trip</div>
+                                </div>
+                                <div className="text-center p-6 stat-card rounded-lg animate-fade-in-up delay-200">
+                                    <div className="text-4xl font-bold text-blue-600 mb-2">25%</div>
+                                    <div className="text-gray-700">Revenue growth for local businesses</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    {/* How It Works Section */}
+                    <section className="py-16">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">How It Works</h2>
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                                <div className="text-center p-6 card-hover rounded-lg bg-white shadow-md">
+                                    <div className="feature-icon">
+                                        <i className="fas fa-search text-white text-2xl"></i>
+                                    </div>
+                                    <h3 className="text-xl font-bold text-gray-900 mb-3">Discover</h3>
+                                    <p className="text-gray-600">Find products available in nearby local shops with live inventory tracking.</p>
+                                </div>
+                                <div className="text-center p-6 card-hover rounded-lg bg-white shadow-md">
+                                    <div className="feature-icon">
+                                        <i className="fas fa-shopping-cart text-white text-2xl"></i>
+                                    </div>
+                                    <h3 className="text-xl font-bold text-gray-900 mb-3">Order</h3>
+                                    <p className="text-gray-600">Place orders seamlessly with secure digital payment options.</p>
+                                </div>
+                                <div className="text-center p-6 card-hover rounded-lg bg-white shadow-md">
+                                    <div className="feature-icon">
+                                        <i className="fas fa-truck text-white text-2xl"></i>
+                                    </div>
+                                    <h3 className="text-xl font-bold text-gray-900 mb-3">Receive</h3>
+                                    <p className="text-gray-600">Get your items delivered or ready for pickup with real-time tracking.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            );
+        }
+
+        // Enhanced Features Component
+        function Features() {
+            return (
+                <div className="min-h-screen bg-gray-50">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                        {/* Page Header */}
+                        <div className="text-center mb-16">
+                            <h1 className="text-4xl font-bold text-gray-900 mb-4">LocalConnect Features</h1>
+                            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+                                Discover how our platform transforms local shopping experiences with cutting-edge technology and user-centered design.
+                            </p>
+                        </div>
+                        
+                        {/* Features Grid */}
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+                            <div className="bg-white p-8 rounded-xl shadow-md card-hover">
+                                <div className="flex items-start mb-4">
+                                    <div className="bg-blue-100 text-blue-600 p-3 rounded-lg mr-4">
+                                        <i className="fas fa-bolt text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 className="text-2xl font-bold text-gray-900 mb-2">Real-Time Discovery</h3>
+                                        <p className="text-gray-600">
+                                            Instantly find products available in nearby local shops with live inventory tracking. 
+                                            Our advanced search filters help you find exactly what you need.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div className="bg-white p-8 rounded-xl shadow-md card-hover">
+                                <div className="flex items-start mb-4">
+                                    <div className="bg-green-100 text-green-600 p-3 rounded-lg mr-4">
+                                        <i className="fas fa-lock text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 className="text-2xl font-bold text-gray-900 mb-2">Seamless Payments</h3>
+                                        <p className="text-gray-600">
+                                            Secure digital transactions with multiple payment options including credit cards, 
+                                            digital wallets, and cash on delivery for maximum flexibility.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div className="bg-white p-8 rounded-xl shadow-md card-hover">
+                                <div className="flex items-start mb-4">
+                                    <div className="bg-purple-100 text-purple-600 p-3 rounded-lg mr-4">
+                                        <i className="fas fa-map-marker-alt text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 className="text-2xl font-bold text-gray-900 mb-2">Smart Tracking</h3>
+                                        <p className="text-gray-600">
+                                            End-to-end order visibility from placement to pickup or delivery. 
+                                            Receive real-time notifications about your order status.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div className="bg-white p-8 rounded-xl shadow-md card-hover">
+                                <div className="flex items-start mb-4">
+                                    <div className="bg-yellow-100 text-yellow-600 p-3 rounded-lg mr-4">
+                                        <i className="fas fa-robot text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 className="text-2xl font-bold text-gray-900 mb-2">AI Recommendations</h3>
+                                        <p className="text-gray-600">
+                                            Get personalized product suggestions based on your shopping habits and preferences, 
+                                            making discovery easier than ever.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        {/* Architecture Section */}
+                        <div className="bg-gradient-to-r from-blue-600 to-purple-700 text-white p-8 rounded-xl shadow-lg mb-16">
+                            <h2 className="text-3xl font-bold mb-6">Technical Architecture</h2>
+                            <p className="text-lg mb-6 opacity-90">
+                                Built on robust, enterprise-grade technology stack designed for scalability, security, and seamless experience.
+                            </p>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <ul className="space-y-3">
+                                    <li className="flex items-center">
+                                        <i className="fas fa-check-circle text-green-300 mr-3"></i>
+                                        Cross-platform mobile app with intuitive UI
+                                    </li>
+                                    <li className="flex items-center">
+                                        <i className="fas fa-check-circle text-green-300 mr-3"></i>
+                                        Responsive web portal for vendors
+                                    </li>
+                                    <li className="flex items-center">
+                                        <i className="fas fa-check-circle text-green-300 mr-3"></i>
+                                        Precision geo-location services
+                                    </li>
+                                </ul>
+                                <ul className="space-y-3">
+                                    <li className="flex items-center">
+                                        <i className="fas fa-check-circle text-green-300 mr-3"></i>
+                                        AI-powered product recommendations
+                                    </li>
+                                    <li className="flex items-center">
+                                        <i className="fas fa-check-circle text-green-300 mr-3"></i>
+                                        Secure payment gateway integration
+                                    </li>
+                                    <li className="flex items-center">
+                                        <i className="fas fa-check-circle text-green-300 mr-3"></i>
+                                        Real-time inventory management
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        {/* Impact Section */}
+                        <div className="mb-16">
+                            <h2 className="text-3xl font-bold text-gray-900 mb-8">Transformative Impact</h2>
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                                <div className="bg-white p-6 rounded-lg shadow-md text-center card-hover">
+                                    <div className="bg-blue-100 text-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                        <i className="fas fa-chart-line text-2xl"></i>
+                                    </div>
+                                    <h3 className="text-xl font-bold text-gray-900 mb-2">Empower Local Shops</h3>
+                                    <p className="text-gray-600">Increased visibility drives 40% more orders for neighborhood businesses.</p>
+                                </div>
+                                
+                                <div className="bg-white p-6 rounded-lg shadow-md text-center card-hover">
+                                    <div className="bg-green-100 text-green-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                        <i className="fas fa-clock text-2xl"></i>
+                                    </div>
+                                    <h3 className="text-xl font-bold text-gray-900 mb-2">Customer Convenience</h3>
+                                    <p className="text-gray-600">Save up to 2 hours per shopping trip with our streamlined process.</p>
+                                </div>
+                                
+                                <div className="bg-white p-6 rounded-lg shadow-md text-center card-hover">
+                                    <div className="bg-purple-100 text-purple-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                        <i className="fas fa-dollar-sign text-2xl"></i>
+                                    </div>
+                                    <h3 className="text-xl font-bold text-gray-900 mb-2">Economic Growth</h3>
+                                    <p className="text-gray-600">25% increase in local business revenue within the first six months.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        {/* Future Vision */}
+                        <div className="bg-white p-8 rounded-xl shadow-md">
+                            <h2 className="text-3xl font-bold text-gray-900 mb-6">Future Vision</h2>
+                            <div className="space-y-6">
+                                <div className="timeline-item">
+                                    <h3 className="text-xl font-bold text-gray-900">Q2 2025 – Logistics Integration</h3>
+                                    <p className="text-gray-600">Partnership with major delivery services for expanded coverage and faster shipping.</p>
+                                </div>
+                                <div className="timeline-item">
+                                    <h3 className="text-xl font-bold text-gray-900">Q3 2025 – AI Chatbot</h3>
+                                    <p className="text-gray-600">Intelligent customer support assistant for instant help with orders and inquiries.</p>
+                                </div>
+                                <div className="timeline-item">
+                                    <h3 className="text-xl font-bold text-gray-900">Q1 2026 – AR Shop Tours</h3>
+                                    <p className="text-gray-600">Virtual exploration of local stores using augmented reality technology.</p>
+                                </div>
+                                <div className="timeline-item">
+                                    <h3 className="text-xl font-bold text-gray-900">2027+ – Nationwide Scale</h3>
+                                    <p className="text-gray-600">Expansion to cover all major cities and towns across the country.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Footer Component
+        function Footer() {
+            return (
+                <footer className="bg-gray-900 text-white py-12">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+                            <div>
+                                <div className="flex items-center space-x-2 mb-4">
+                                    <div className="bg-blue-600 text-white p-2 rounded-lg">
+                                        <i className="fas fa-store"></i>
+                                    </div>
+                                    <span className="text-xl font-bold">LocalConnect</span>
+                                </div>
+                                <p className="text-gray-400">
+                                    Bridging the gap between local businesses and modern consumers.
+                                </p>
+                            </div>
+                            
+                            <div>
+                                <h3 className="text-lg font-bold mb-4">Quick Links</h3>
+                                <ul className="space-y-2 footer-links">
+                                    <li><Link to="/" className="text-gray-400">Home</Link></li>
+                                    <li><Link to="/features" className="text-gray-400">Features</Link></li>
+                                    <li><a href="#" className="text-gray-400">About Us</a></li>
+                                    <li><a href="#" className="text-gray-400">Contact</a></li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h3 className="text-lg font-bold mb-4">Resources</h3>
+                                <ul className="space-y-2 footer-links">
+                                    <li><a href="#" className="text-gray-400">Blog</a></li>
+                                    <li><a href="#" className="text-gray-400">Help Center</a></li>
+                                    <li><a href="#" className="text-gray-400">Privacy Policy</a></li>
+                                    <li><a href="#" className="text-gray-400">Terms of Service</a></li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h3 className="text-lg font-bold mb-4">Connect With Us</h3>
+                                <div className="flex space-x-4">
+                                    <a href="#" className="text-gray-400 hover:text-white">
+                                        <i className="fab fa-facebook-f text-xl"></i>
+                                    </a>
+                                    <a href="#" className="text-gray-400 hover:text-white">
+                                        <i className="fab fa-twitter text-xl"></i>
+                                    </a>
+                                    <a href="#" className="text-gray-400 hover:text-white">
+                                        <i className="fab fa-instagram text-xl"></i>
+                                    </a>
+                                    <a href="#" className="text-gray-400 hover:text-white">
+                                        <i className="fab fa-linkedin-in text-xl"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                            <p>&copy; 2023 LocalConnect. All rights reserved.</p>
+                        </div>
+                    </div>
+                </footer>
+            );
+        }
+
+        // Main App Component
+        function App() {
+            return (
+                <BrowserRouter>
+                    <div className="min-h-screen bg-gray-50 flex flex-col">
+                        <Navbar />
+                        <main className="flex-grow">
+                            <Routes>
+                                <Route path="/" element={<Home />} />
+                                <Route path="/features" element={<Features />} />
+                            </Routes>
+                        </main>
+                        <Footer />
+                    </div>
+                </BrowserRouter>
+            );
+        }
+
+        // Render the App
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
